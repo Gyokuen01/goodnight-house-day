@@ -14,6 +14,8 @@ HOLIDAY = (
 
 
 def main() -> None:
+    # Gate guard: one line only, 1..140 characters, never blank.
+    assert HOLIDAY.strip() == HOLIDAY and "\n" not in HOLIDAY
     assert 1 <= len(HOLIDAY) <= 140, len(HOLIDAY)
     out = os.environ.get("ENTRY_OUT", "/output/entry.txt")
     parent = os.path.dirname(out)
